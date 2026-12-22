@@ -1,0 +1,194 @@
+.desktop {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--taskbar-height);
+  height: 100vh;
+  height: 100dvh;
+  background: var(--color-bg) url('/assets/images/wallpaper.webp') center / cover;
+}
+
+.desktop__surface {
+  position: relative;
+  min-width: 0;
+}
+
+/* Icons: one column that wraps sideways when the viewport is short. */
+.desktop-icons {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: repeat(auto-fill, 92px);
+  grid-auto-flow: column;
+  grid-auto-columns: 88px;
+  gap: 6px;
+  padding: 18px 14px;
+  justify-content: start;
+}
+
+.desktop-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: var(--radius);
+  text-shadow: 0 1px 3px #000;
+}
+
+.desktop-icon .icon {
+  width: 40px;
+  height: 40px;
+  stroke-width: 1.1;
+  filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.7));
+}
+
+.desktop-icon:hover {
+  background: rgb(215 219 226 / 0.09);
+}
+
+.desktop-icon:active {
+  background: rgb(215 219 226 / 0.16);
+}
+
+.taskbar {
+  z-index: var(--z-taskbar);
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  min-width: 0;
+  padding: 0 16px;
+  background: var(--color-taskbar);
+  border-top: 1px solid var(--color-line);
+}
+
+.taskbar__brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding-right: 16px;
+  border-right: 1px solid var(--color-line);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.taskbar__apps {
+  display: flex;
+  flex: 1;
+  gap: 4px;
+  min-width: 0;
+}
+
+.taskbar__apps li {
+  display: flex;
+}
+
+/* Open apps hang from the top edge of the taskbar like tabs. */
+.taskbar__app {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 0 14px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--color-surface);
+}
+
+.taskbar__app:hover {
+  background: var(--color-raised);
+}
+
+.taskbar__app.is-active {
+  background: var(--color-line);
+  box-shadow: inset 0 2px var(--color-text);
+}
+
+.taskbar__app.is-minimized {
+  background: none;
+  color: var(--color-muted);
+}
+
+.taskbar__app.is-minimized:hover {
+  background: var(--color-surface);
+}
+
+.taskbar__tray {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  white-space: nowrap;
+}
+
+.taskbar__status {
+  color: var(--color-muted);
+}
+
+.taskbar__clock {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.notifications {
+  position: fixed;
+  z-index: var(--z-notifications);
+  top: 16px;
+  right: 16px;
+  width: min(350px, calc(100vw - 32px));
+}
+
+.notification {
+  position: relative;
+  padding: 14px 48px 16px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-raised);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.5);
+}
+
+.notification__head {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 4px;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.notification__head strong {
+  font-weight: 600;
+}
+
+.notification__body {
+  font-size: 15px;
+  white-space: pre-line;
+}
+
+.notification button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 5px;
+}
+
+.notification button:hover {
+  background: var(--color-line);
+}
+
+@media (max-width: 720px) {
+  .taskbar {
+    gap: 8px;
+    padding: 0 10px;
+  }
+
+  .taskbar__brand span,
+  .taskbar__app span,
+  .taskbar__status {
+    display: none;
+  }
+
+  .taskbar__brand {
+    padding-right: 10px;
+  }
+}

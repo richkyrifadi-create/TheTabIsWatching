@@ -1,0 +1,104 @@
+.boot {
+  position: fixed;
+  z-index: var(--z-boot);
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: #07080a;
+  transition: opacity 600ms ease-out;
+}
+
+.boot.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.boot__inner {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.boot__mark {
+  width: 76px;
+  fill: none;
+  stroke: var(--color-text);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.boot__mark circle {
+  fill: var(--color-text);
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: boot-open 700ms 500ms ease-out backwards;
+}
+
+.boot__name {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.boot__bar {
+  width: 180px;
+  height: 2px;
+  margin-top: 10px;
+  background: var(--color-line);
+}
+
+.boot__bar span {
+  display: block;
+  height: 100%;
+  background: var(--color-text);
+  transform-origin: left;
+  animation: boot-progress 2300ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+
+.boot__status {
+  color: var(--color-muted);
+}
+
+/* The mark's dot opens like an eyelid. */
+@keyframes boot-open {
+  from {
+    transform: scaleY(0.05);
+  }
+}
+
+@keyframes boot-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.window {
+  animation: window-in 140ms ease-out;
+}
+
+@keyframes window-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.notification {
+  animation: notification-in 260ms ease-out;
+}
+
+@keyframes notification-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

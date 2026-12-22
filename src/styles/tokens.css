@@ -1,0 +1,27 @@
+:root {
+  /* Base palette, from the GDD */
+  --color-bg: #111318;
+  --color-surface: #1b1f27;
+  --color-text: #d7dbe2;
+  --color-danger: #b53a43;
+
+  /* Derived */
+  --color-raised: #252a34;
+  --color-line: #333a47;
+  --color-muted: #98a1b1;
+  --color-focus: #a9c1e4;
+  --color-taskbar: #0d0f13;
+
+  --font-ui: 'Segoe UI Variable Text', 'Segoe UI', 'Helvetica Neue', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, 'SF Mono', Menlo, monospace;
+
+  --taskbar-height: 46px;
+  --window-bar-height: 38px;
+  --radius: 7px;
+
+  /* Stacking inside the desktop */
+  --z-windows: 1;
+  --z-taskbar: 2;
+  --z-notifications: 3;
+  --z-boot: 4;
+}
