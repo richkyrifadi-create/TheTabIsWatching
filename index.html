@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="THE TAB IS WATCHING: a psychological horror game set inside a fictional desktop." />
+    <title>NEXUS OS</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <div id="boot" class="boot">
+      <div class="boot__inner">
+        <svg class="boot__mark" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M5 40V13a5 5 0 0 1 5-5h13a5 5 0 0 1 4.6 3l1.8 4H38a5 5 0 0 1 5 5v20z" />
+          <circle cx="24" cy="27.5" r="5" />
+        </svg>
+        <p class="boot__name">NEXUS OS</p>
+        <div class="boot__bar"><span></span></div>
+        <p class="boot__status" role="status">Initializing</p>
+        <noscript><p>NEXUS OS needs JavaScript to run.</p></noscript>
+      </div>
+    </div>
+
+    <div id="desktop" class="desktop" inert>
+      <main class="desktop__surface">
+        <h1 class="visually-hidden">NEXUS OS desktop</h1>
+        <nav id="desktop-icons" class="desktop-icons" aria-label="Desktop"></nav>
+        <p id="window-move-hint" hidden>Drag, or use the arrow keys, to move the window.</p>
+        <div id="window-layer" class="window-layer"></div>
+      </main>
+      <footer id="taskbar" class="taskbar"></footer>
+      <div id="notifications" class="notifications" role="status"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
