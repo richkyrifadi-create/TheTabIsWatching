@@ -28,9 +28,17 @@ export class NotificationView {
     this.#element.replaceChildren(card);
   }
 
+  /** Fades the card out. It stops reacting at once and is then removed. */
   hide() {
-    const hadFocus = this.#element.contains(document.activeElement);
-    this.#element.replaceChildren();
+    const card = this.#element.firstElementChild;
+    if (!card) return;
+    const hadFocus = card.contains(document.activeElement);
+    card.inert = true;
+    card.classList.add('is-leaving');
+    // With reduced motion there is no animation, so this removes it right away.
+    Promise.allSettled(card.getAnimations().map((animation) => animation.finished)).then(() =>
+      card.remove(),
+    );
     if (hadFocus) this.#onFocusLost();
   }
 }

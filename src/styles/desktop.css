@@ -129,9 +129,9 @@
 .notifications {
   position: fixed;
   z-index: var(--z-notifications);
-  top: 16px;
-  right: 16px;
-  width: min(350px, calc(100vw - 32px));
+  right: var(--notification-offset);
+  bottom: calc(var(--taskbar-height) + var(--notification-offset));
+  width: min(350px, calc(100vw - 2 * var(--notification-offset)));
 }
 
 .notification {
@@ -177,6 +177,10 @@
 }
 
 @media (max-width: 720px) {
+  .notifications {
+    --notification-offset: 12px;
+  }
+
   .taskbar {
     gap: 8px;
     padding: 0 10px;

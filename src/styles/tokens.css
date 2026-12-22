@@ -17,6 +17,7 @@
 
   --taskbar-height: 46px;
   --window-bar-height: 38px;
+  --notification-offset: 22px;
   --radius: 7px;
 
   /* Stacking inside the desktop */

@@ -26,7 +26,7 @@ Date: 2026-12-22. Status: ready for owner review. M3 has not been started.
 
 ## Commands and results
 
-- `npm test`: 12 files, 99 tests passed, 0 failed.
+- `npm test`: 13 files, 102 tests passed, 0 failed.
 - `npm run build`: succeeded.
 - Scripted browser check (Chrome on Linux): M2 35 of 35, M1 regression 38 of 38, no console errors. It also confirmed that the game sends no request to another host, stores nothing, and leaves the real browser history unchanged. The scripts are not part of the project, because they need Playwright, which is a new dependency.
 
@@ -41,14 +41,23 @@ Not tested: Firefox, Safari, Edge, touch input, screen readers.
 5. `src/game/events.js` defines the app-to-game events. One app opens another only through `APP_LAUNCH_REQUESTED`.
 6. An app can mark one element with `data-autofocus` to receive focus when its window opens. Terminal uses it.
 
-`windowState.js`, `Taskbar`, `DesktopIcons`, and the notification modules are unchanged. `src/apps/placeholder.js` was removed as planned. No dependencies were added.
+`windowState.js`, `Taskbar`, `DesktopIcons`, and `NotificationManager` are unchanged. `src/apps/placeholder.js` was removed as planned. No dependencies were added.
+
+## Update after review: notification position
+
+Requested by the owner on 2026-12-22.
+
+- Notifications moved from the top right to the bottom right: 22 px from the right edge and 22 px above the taskbar, or 12 px each at widths up to 720 px.
+- They slide in from the right and fade out. With reduced motion they appear and disappear at once.
+- Queue, timing, dismissal, and hover pause are unchanged, because `NotificationManager.js` was not touched.
+- Scripted browser check in Chrome: 22 of 22, covering position and window controls at six viewport sizes, both animations, timing, hover pause, reduced motion, and focus. M1 (38) and M2 (35) checks passed again.
 
 ## Known limitations
 
 - State lasts until the page is reloaded. Saving it is M3 scope.
 - An address that was typed but not submitted is lost when the Browser window is closed. Minimizing keeps it.
 - The scroll position is lost when a window is closed.
-- A notification can cover the controls of a window in the top right corner, until it is dismissed or expires (14 seconds at most). This comes from the M1 layout, so it was left for the owner to decide. Moving notifications to the bottom right would reduce it.
+- A notification sits above the windows. It clears the window controls at every default position, but a player can still drag a window so that its controls are underneath. The notification can then be dismissed, or it expires after 14 seconds at most.
 
 ## Decisions needed
 
