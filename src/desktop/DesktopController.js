@@ -1,3 +1,6 @@
+import { AppHost } from '../apps/AppHost.js';
+import { AppStateStore } from '../apps/AppStateStore.js';
+import { GameEvents } from '../game/events.js';
 import { createEventBus } from '../utils/eventBus.js';
 import { DesktopIcons } from './DesktopIcons.js';
 import { NotificationManager } from './NotificationManager.js';
@@ -28,6 +31,7 @@ export class DesktopController {
     this.#windows = new WindowManager({
       layer: root.querySelector('#window-layer'),
       apps,
+      host: new AppHost({ apps, bus, store: new AppStateStore(apps) }),
       bus,
       // A minimized app is still on the taskbar; a closed one only has its icon.
       onFocusLost: (id) => this.#taskbar.focusApp(id) || this.#icons.focus(id),
@@ -48,6 +52,9 @@ export class DesktopController {
         element: root.querySelector('#notifications'),
         onFocusLost: () => this.#windows.focusActive() || this.#icons.focus(),
       }),
+    });
+    bus.on(GameEvents.APP_LAUNCH_REQUESTED, ({ appId, params }) => {
+      this.#windows.open(appId, params);
     });
   }
 

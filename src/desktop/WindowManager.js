@@ -21,35 +21,42 @@ const MOVE_KEYS = {
 export class WindowManager {
   #layer;
   #apps;
+  #host;
   #bus;
   #onFocusLost;
   #state = new WindowState();
   #views = new Map();
 
-  constructor({ layer, apps, bus, onFocusLost }) {
+  constructor({ layer, apps, host, bus, onFocusLost }) {
     this.#layer = layer;
     this.#apps = new Map(apps.map((app) => [app.id, app]));
+    this.#host = host;
     this.#bus = bus;
     this.#onFocusLost = onFocusLost;
     new ResizeObserver(() => this.#layout()).observe(layer);
   }
 
-  /** Opens an app, or brings its existing window to the front. */
+  /**
+   * Opens an app, or brings its existing window to the front. Content is
+   * rendered once per window; after that, the app updates itself from its state.
+   */
   open(id, params = {}) {
     const app = this.#apps.get(id);
     if (!app) {
       if (import.meta.env.DEV) console.warn(`WindowManager: unknown app "${id}"`);
       return false;
     }
-    if (!this.#state.has(id)) {
+    const { isNew, context } = this.#host.open(id, params);
+    if (isNew) {
       this.#state.open(id, this.#initialRect(app));
-      this.#views.set(id, this.#createView(app));
+      const view = this.#createView(app);
+      this.#views.set(id, view);
+      view.content.append(app.render(params, context));
+      context.onChange(() => this.#updateTitle(id));
     } else {
       this.#state.restore(id);
     }
-    const view = this.#views.get(id);
-    view.title.textContent = app.titleFor?.(params) ?? app.title;
-    view.content.replaceChildren(app.render(params));
+    this.#updateTitle(id);
     this.#update();
     this.#focusElement(id);
     return true;
@@ -76,6 +83,7 @@ export class WindowManager {
   close(id) {
     return this.#dismiss(id, () => {
       if (!this.#state.close(id)) return false;
+      this.#host.close(id);
       this.#views.get(id).element.remove();
       this.#views.delete(id);
       return true;
@@ -204,8 +212,15 @@ export class WindowManager {
     return fitRect(rect, this.#workArea());
   }
 
+  /** Focuses the element an app marked with `data-autofocus`, or the window. */
   #focusElement(id) {
-    this.#views.get(id).element.focus({ preventScroll: true });
+    const { element } = this.#views.get(id);
+    const target = element.querySelector('[data-autofocus]') ?? element;
+    target.focus({ preventScroll: true });
+  }
+
+  #updateTitle(id) {
+    this.#views.get(id).title.textContent = this.#host.title(id);
   }
 
   #update() {

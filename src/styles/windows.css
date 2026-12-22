@@ -103,6 +103,8 @@
 .window__content {
   flex: 1;
   min-height: 0;
-  overflow: auto;
+  overflow: hidden;
   background: var(--color-surface);
+  /* Apps adapt to the width of their window, not of the screen. */
+  container-type: inline-size;
 }
