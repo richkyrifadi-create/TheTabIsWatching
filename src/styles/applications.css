@@ -1,0 +1,26 @@
+.placeholder {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 4px;
+  min-height: 100%;
+  padding: 24px;
+  text-align: center;
+}
+
+.placeholder .icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 12px;
+  color: var(--color-muted);
+  stroke-width: 1;
+}
+
+.placeholder h2 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.placeholder p {
+  color: var(--color-muted);
+}
