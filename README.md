@@ -33,4 +33,14 @@ This is **not the finished game** and does not contain a complete implementation
 - Keep the game playable and testable after each milestone.
 
 ### Current status
-Blueprint prepared. Implementation has not started.
+M1 (Foundation) is implemented and awaits owner review. See `docs/reports/M1_REPORT.md`.
+
+### Run the game
+Requires Node.js 22.12 or newer.
+
+```
+npm install
+npm run dev
+```
+
+Other commands: `npm test` and `npm run build`.
