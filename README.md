@@ -33,7 +33,7 @@ This is **not the finished game** and does not contain a complete implementation
 - Keep the game playable and testable after each milestone.
 
 ### Current status
-M1 (Foundation) is implemented and awaits owner review. See `docs/reports/M1_REPORT.md`.
+M1 (Foundation) passed review. M2 (Applications) is implemented and awaits owner review. See `docs/reports/`.
 
 ### Run the game
 Requires Node.js 22.12 or newer.
