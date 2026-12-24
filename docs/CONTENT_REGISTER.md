@@ -2,7 +2,7 @@
 
 Every line of story content in the game, by stable ID, as `STORY_AND_DIALOGUE.md` requires. All M2 content is available from chapter 1 without a trigger, and none of it changes progression. It uses only facts from the GDD and contains no puzzle clues or answers.
 
-Status: **proposed, awaiting owner approval.**
+Status: **approved as the current baseline** by the owner on 2026-12-24. The copy stays as it is until the owner has playtested it.
 
 ## Notifications (`src/desktop/openingContent.js`)
 

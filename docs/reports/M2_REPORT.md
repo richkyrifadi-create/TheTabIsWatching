@@ -7,7 +7,7 @@ Date: 2026-12-22. Status: ready for owner review. M3 has not been started.
 | Criterion | Result | How it was checked |
 |---|---|---|
 | All four apps open, focus, minimize, restore, and close | Pass | Browser check, plus the full M1 check again |
-| App content is readable and coherent | Pass, pending approval of the copy | Screenshots at 1366x768 and 480x600. Copy is in `docs/CONTENT_REGISTER.md` |
+| App content is readable and coherent | Pass, copy approved | Screenshots at 1366x768 and 480x600. Copy is in `docs/CONTENT_REGISTER.md` |
 | No real filesystem or shell access | Pass | Terminal input is only looked up in a fixed table. File entries are constants |
 | Closing a window does not erase state | Pass | Lifecycle tests for all four apps, and the browser check |
 | Tests or manual checks cover app lifecycle | Pass | `tests/integration/appLifecycle.test.js` |
@@ -59,18 +59,21 @@ Requested by the owner on 2026-12-22.
 - The scroll position is lost when a window is closed.
 - A notification sits above the windows. It clears the window controls at every default position, but a player can still drag a window so that its controls are underneath. The notification can then be dismissed, or it expires after 14 seconds at most.
 
-## Decisions needed
+## Decisions
 
-From M1, still open:
+Closed by the owner on 2026-12-24:
 
-1. NEXUS opens Files at the NEXUS folder. M2 builds on this.
-2. "SYSTEM READY" appears before "Welcome back".
-3. The clock is fictional and restarts at 23:47.
-4. The Recycle Bin is left out.
-5. **Blocks M3:** the save state differs between GDD section 12 and Technical Architecture section 5.
+- The save schema is canonical and is now identical in the GDD, the Technical Architecture, and the Save System Specification.
+- The copy in `docs/CONTENT_REGISTER.md` is the approved baseline.
 
-New:
+Closed by the owner on 2026-12-22: notifications moved to the bottom right.
 
-6. Approve or correct the copy in `docs/CONTENT_REGISTER.md`.
-7. **Blocks the M3 puzzles:** the content table in `PUZZLE_DESIGN.md` (answers, clues, hints) is still empty.
-8. The M1 audit result was "pass with minor fixes", but no list of fixes was received. The one defect found from the requirements, item 3 above, is fixed.
+Still open:
+
+1. The puzzle proposal in `docs/PUZZLE_DESIGN.md` awaits review. It blocks M3.
+2. Four interpretations from M1 were never confirmed. The game currently works this way:
+   - NEXUS opens Files at the NEXUS folder.
+   - "SYSTEM READY" appears before "Welcome back".
+   - The clock is fictional and restarts at 23:47.
+   - The Recycle Bin is left out.
+3. The M1 audit result was "pass with minor fixes", but no list of fixes was received. The one defect found from the M2 requirements, item 3 above, is fixed.
