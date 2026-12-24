@@ -269,19 +269,29 @@ Use these as starting tokens, not rigid limits. Maintain contrast and readabilit
 
 Use LocalStorage for MVP.
 
-Example conceptual save state:
+Canonical save state for a new session. `SAVE_SYSTEM_SPECIFICATION.md` explains each field:
 
 ```js
 {
   version: 1,
-  savedAt: 0,
+  savedAt: null,
   chapter: 1,
   route: null,
+  appState: {
+    browser: {},
+    mail: {},
+    files: {},
+    terminal: {}
+  },
   progress: {},
-  observations: {},
-  decisions: {},
   completedPuzzles: [],
   collectedEvidence: [],
+  decisions: {},
+  observations: {
+    counters: {},
+    firedEvents: [],
+    lastEventAt: {}
+  },
   settings: {
     muted: false,
     reducedMotion: false

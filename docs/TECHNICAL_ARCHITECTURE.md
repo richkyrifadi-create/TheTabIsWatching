@@ -75,12 +75,14 @@ Use a small event bus or explicit callbacks for cross-module communication. Avoi
 
 Keep state serializable and separate from transient UI state.
 
-Suggested shape:
+Canonical shape, identical to GDD section 12. `SAVE_SYSTEM_SPECIFICATION.md` explains each field:
 
 ```js
 {
   version: 1,
+  savedAt: null,
   chapter: 1,
+  route: null,
   appState: {
     browser: {},
     mail: {},
@@ -102,6 +104,8 @@ Suggested shape:
   }
 }
 ```
+
+During play, `AppStateStore` holds the live state of each app. `appState` is the saved copy of it.
 
 Avoid storing DOM nodes, callbacks, class instances, or animation handles.
 
